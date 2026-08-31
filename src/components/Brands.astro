@@ -1,0 +1,28 @@
+---
+// Badges typographiques génériques (pas de logos protégés) — remplacez-les par les
+// vrais logos de vos fournisseurs (fichiers SVG dans public/images/brands/) si vous
+// disposez des droits d'utilisation, en les importants ici via astro:assets.
+const brands = ['Michelin', 'Continental', 'Bridgestone', 'Goodyear', 'Dunlop', 'Pirelli', 'Hankook', 'Yokohama'];
+---
+
+<section id="marques" class="bg-navy-50/60 py-20 sm:py-28">
+  <div class="container-site">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="section-eyebrow">Nos partenaires</span>
+      <h2 class="section-title">Toutes les grandes marques</h2>
+      <p class="mt-4 text-navy-500">
+        Nous travaillons avec les plus grands fabricants pour vous garantir qualité et sécurité, à tous les budgets.
+      </p>
+    </div>
+
+    <ul class="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-4">
+      {
+        brands.map((brand) => (
+          <li class="flex h-24 items-center justify-center rounded-xl bg-white px-4 text-center font-heading text-lg font-bold text-navy-700 shadow-card ring-1 ring-navy-100 transition-transform hover:-translate-y-0.5">
+            {brand}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
