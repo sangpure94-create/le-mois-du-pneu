@@ -1,0 +1,73 @@
+---
+import { siteConfig } from '@/config/site';
+import OpeningHoursBadge from '@/components/OpeningHoursBadge.astro';
+
+const dayLabels: Record<string, string> = {
+  lundi: 'Lundi',
+  mardi: 'Mardi',
+  mercredi: 'Mercredi',
+  jeudi: 'Jeudi',
+  vendredi: 'Vendredi',
+  samedi: 'Samedi',
+  dimanche: 'Dimanche',
+};
+
+const entries = Object.entries(siteConfig.hours) as [keyof typeof siteConfig.hours, { open: string; close: string } | null][];
+---
+
+<section id="horaires" class="bg-navy-50/60 py-20 sm:py-28">
+  <div class="container-site grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
+    <div>
+      <span class="section-eyebrow">Disponibilité</span>
+      <h2 class="section-title">Nos horaires d'ouverture</h2>
+      <p class="mt-4 max-w-md text-navy-500">
+        Retrouvez-nous du lundi au samedi. Le statut ci-dessous est mis à jour en temps réel.
+      </p>
+      <div class="mt-6">
+        <OpeningHoursBadge variant="light" />
+      </div>
+    </div>
+
+    <div class="overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-navy-100">
+      <table class="w-full text-left" data-hours-table data-timezone={siteConfig.timezone}>
+        <caption class="sr-only">Horaires d'ouverture hebdomadaires du magasin</caption>
+        <tbody>
+          {
+            entries.map(([key, hours], index) => (
+              <tr
+                data-day-index={index}
+                class="border-b border-navy-100 last:border-b-0 [&[data-today]]:bg-orange-50"
+              >
+                <th scope="row" class="px-6 py-3.5 text-sm font-semibold text-navy-700">
+                  {dayLabels[key]}
+                </th>
+                <td class="px-6 py-3.5 text-right text-sm text-navy-500">
+                  {hours ? `${hours.open} – ${hours.close}` : 'Fermé'}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { getNowInTimezone } from '@/scripts/opening-hours';
+
+  function highlightToday() {
+    const table = document.querySelector<HTMLElement>('[data-hours-table]');
+    if (!table) return;
+    const timezone = table.dataset.timezone || 'Europe/Paris';
+    const { dayIndex } = getNowInTimezone(timezone);
+    table.querySelectorAll<HTMLElement>('tr[data-day-index]').forEach((row) => {
+      const isToday = Number(row.dataset.dayIndex) === dayIndex;
+      row.toggleAttribute('data-today', isToday);
+      if (isToday) row.setAttribute('aria-current', 'date');
+      else row.removeAttribute('aria-current');
+    });
+  }
+
+  highlightToday();
+</script>
