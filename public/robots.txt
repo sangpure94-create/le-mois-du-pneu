@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://le-mois-du-pneu.netlify.app/sitemap-index.xml
+Sitemap: https://le-mois-du-pneu.netlify.app/sitemap.xml
