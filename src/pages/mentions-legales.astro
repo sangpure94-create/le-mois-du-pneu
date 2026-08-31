@@ -1,0 +1,67 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { siteConfig } from '@/config/site';
+
+const fullAddress = `${siteConfig.address.street}, ${siteConfig.address.postalCode} ${siteConfig.address.city}, ${siteConfig.address.country}`;
+---
+
+<Layout title="Mentions légales" description="Mentions légales du site Le Mois Du Pneu." path="/mentions-legales">
+  <Header slot="header" />
+
+  <section class="py-16 sm:py-24">
+    <div class="container-site max-w-3xl">
+      <h1 class="section-title">Mentions légales</h1>
+      <p class="mt-3 text-sm text-navy-400">
+        ⚠️ Modèle à compléter avec les informations réelles de votre entreprise avant mise en ligne.
+      </p>
+
+      <div class="prose prose-navy mt-10 max-w-none space-y-8 text-navy-600">
+        <div>
+          <h2 class="text-xl text-navy-800">Éditeur du site</h2>
+          <p class="mt-2 text-sm leading-relaxed">
+            {siteConfig.name}<br />
+            [Forme juridique — ex: SARL, auto-entreprise] au capital de [montant] €<br />
+            Siège social&nbsp;: {fullAddress}<br />
+            SIRET&nbsp;: [numéro SIRET]<br />
+            RCS&nbsp;: [ville d'immatriculation]<br />
+            Directeur de la publication&nbsp;: [Nom du gérant]<br />
+            Téléphone&nbsp;: {siteConfig.phone}<br />
+            E-mail&nbsp;: {siteConfig.email}
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl text-navy-800">Hébergement</h2>
+          <p class="mt-2 text-sm leading-relaxed">
+            Ce site est hébergé par Netlify, Inc.<br />
+            512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis<br />
+            <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer" class="text-orange-700 underline">
+              www.netlify.com
+            </a>
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl text-navy-800">Propriété intellectuelle</h2>
+          <p class="mt-2 text-sm leading-relaxed">
+            L'ensemble des contenus (textes, mises en page, logo) présents sur ce site sont la
+            propriété de {siteConfig.name}, sauf mention contraire, et ne peuvent être reproduits
+            sans autorisation préalable.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl text-navy-800">Données personnelles</h2>
+          <p class="mt-2 text-sm leading-relaxed">
+            Le traitement des données personnelles collectées via ce site est détaillé dans notre
+            <a href="/politique-de-confidentialite" class="text-orange-700 underline">politique de confidentialité</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</Layout>
