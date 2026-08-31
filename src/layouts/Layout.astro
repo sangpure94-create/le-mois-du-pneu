@@ -1,0 +1,117 @@
+---
+import '@/styles/global.css';
+import { siteConfig } from '@/config/site';
+import CookieBanner from '@/components/CookieBanner.astro';
+
+export interface Props {
+  title: string;
+  description?: string;
+  path?: string; // ex: "/mentions-legales" — pour la balise canonique
+}
+
+const { title, description = siteConfig.description, path = '' } = Astro.props;
+
+const canonicalURL = new URL(path, Astro.site);
+const ogImageURL = new URL(siteConfig.ogImage, Astro.site);
+
+const fullAddress = `${siteConfig.address.street}, ${siteConfig.address.postalCode} ${siteConfig.address.city}, ${siteConfig.address.country}`;
+
+// Schema.org — AutomotiveBusiness (sous-type de LocalBusiness) pour un commerce de pneus.
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'AutomotiveBusiness',
+  name: siteConfig.name,
+  description: siteConfig.description,
+  image: ogImageURL.toString(),
+  url: Astro.site?.toString(),
+  telephone: siteConfig.phoneHref,
+  email: siteConfig.email,
+  priceRange: '€€',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: siteConfig.address.street,
+    postalCode: siteConfig.address.postalCode,
+    addressLocality: siteConfig.address.city,
+    addressCountry: 'FR',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: siteConfig.address.lat,
+    longitude: siteConfig.address.lng,
+  },
+  openingHoursSpecification: Object.entries(siteConfig.hours)
+    .filter(([, hours]) => hours !== null)
+    .map(([day, hours]) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: `https://schema.org/${capitalizeEn(day)}`,
+      opens: hours!.open,
+      closes: hours!.close,
+    })),
+  sameAs: Object.values(siteConfig.social).filter(Boolean),
+};
+
+function capitalizeEn(dayFr: string): string {
+  const map: Record<string, string> = {
+    lundi: 'Monday',
+    mardi: 'Tuesday',
+    mercredi: 'Wednesday',
+    jeudi: 'Thursday',
+    vendredi: 'Friday',
+    samedi: 'Saturday',
+    dimanche: 'Sunday',
+  };
+  return map[dayFr] ?? dayFr;
+}
+---
+
+<!doctype html>
+<html lang={siteConfig.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- SEO -->
+    <title>{title} | {siteConfig.name}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="theme-color" content="#1a2a3a" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={`${title} | ${siteConfig.name}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={siteConfig.name} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} | ${siteConfig.name}`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <!-- Polices Google Fonts (préconnexion pour limiter l'impact sur les performances) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Schema.org LocalBusiness / AutomotiveBusiness -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <a href="#contenu" class="skip-link">Aller directement au contenu</a>
+    <slot name="header" />
+    <main id="contenu">
+      <slot />
+    </main>
+    <slot name="footer" />
+    <CookieBanner />
+  </body>
+</html>
