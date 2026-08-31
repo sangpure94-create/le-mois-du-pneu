@@ -1,0 +1,79 @@
+---
+import { siteConfig } from '@/config/site';
+
+const fullAddress = `${siteConfig.address.street}, ${siteConfig.address.postalCode} ${siteConfig.address.city}`;
+---
+
+<div
+  class="map-wrapper relative h-80 w-full overflow-hidden rounded-2xl bg-navy-100 shadow-card ring-1 ring-navy-100 sm:h-96"
+  data-map-src={siteConfig.mapEmbedUrl}
+>
+  <!-- Espace réservé tant que le consentement cookies n'est pas donné (RGPD : la carte
+       Google Maps dépose des cookies tiers, elle n'est donc chargée qu'après accord). -->
+  <div class="map-placeholder absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-navy-400">
+      <path
+        d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"
+        stroke="currentColor"
+        stroke-width="1.6"
+      />
+      <circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.6" />
+    </svg>
+    <p class="max-w-xs text-sm text-navy-500">
+      La carte Google Maps utilise des cookies tiers. Elle ne s'affiche qu'avec votre accord.
+    </p>
+    <button type="button" class="map-load-btn btn-secondary text-sm">Afficher la carte</button>
+    <p class="text-xs text-navy-400">{fullAddress}</p>
+  </div>
+</div>
+
+<script>
+  function loadMapIn(wrapper: HTMLElement) {
+    const src = wrapper.dataset.mapSrc;
+    if (!src || wrapper.querySelector('iframe')) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = src;
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    iframe.title = 'Carte — localisation du magasin';
+    iframe.className = 'absolute inset-0 h-full w-full border-0';
+    wrapper.querySelector('.map-placeholder')?.remove();
+    wrapper.appendChild(iframe);
+  }
+
+  function initMaps() {
+    const wrappers = document.querySelectorAll<HTMLElement>('.map-wrapper');
+    const consent = (() => {
+      try {
+        return localStorage.getItem('lmdp_cookie_consent');
+      } catch {
+        return null;
+      }
+    })();
+
+    wrappers.forEach((wrapper) => {
+      if (consent === 'accepted') {
+        loadMapIn(wrapper);
+      }
+      wrapper.querySelector('.map-load-btn')?.addEventListener('click', () => {
+        try {
+          localStorage.setItem('lmdp_cookie_consent', 'accepted');
+        } catch {
+          /* stockage indisponible — on charge quand même la carte pour cette visite */
+        }
+        document.dispatchEvent(new CustomEvent('cookieconsent', { detail: { consent: 'accepted' } }));
+        loadMapIn(wrapper);
+      });
+    });
+
+    // Si le consentement est donné plus tard via la bannière, charge la carte immédiatement.
+    document.addEventListener('cookieconsent', (e) => {
+      const detail = (e as CustomEvent).detail;
+      if (detail?.consent === 'accepted') {
+        wrappers.forEach(loadMapIn);
+      }
+    });
+  }
+
+  initMaps();
+</script>
