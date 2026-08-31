@@ -1,0 +1,51 @@
+---
+import { siteConfig } from '@/config/site';
+import ContactForm from '@/components/ContactForm.astro';
+import GoogleMap from '@/components/GoogleMap.astro';
+
+const fullAddress = `${siteConfig.address.street}, ${siteConfig.address.postalCode} ${siteConfig.address.city}`;
+---
+
+<section id="contact" class="py-20 sm:py-28">
+  <div class="container-site">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="section-eyebrow">Contact</span>
+      <h2 class="section-title">Une question, un devis&nbsp;?</h2>
+      <p class="mt-4 text-navy-500">
+        Contactez-nous par téléphone, e-mail ou via le formulaire — nous répondons rapidement.
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-2">
+      <ContactForm />
+
+      <div class="space-y-6">
+        <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <li class="card">
+            <p class="text-sm font-semibold text-navy-400">Adresse</p>
+            <p class="mt-1 font-semibold text-navy-800">{fullAddress}</p>
+            <a
+              href={siteConfig.mapDirectionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2 inline-block text-sm font-bold text-orange-700 hover:text-orange-800"
+            >
+              Itinéraire →
+            </a>
+          </li>
+          <li class="card">
+            <p class="text-sm font-semibold text-navy-400">Téléphone &amp; e-mail</p>
+            <a href={`tel:${siteConfig.phoneHref}`} class="mt-1 block font-semibold text-navy-800 hover:text-orange-700">
+              {siteConfig.phone}
+            </a>
+            <a href={`mailto:${siteConfig.email}`} class="mt-1 block font-semibold text-navy-800 hover:text-orange-700">
+              {siteConfig.email}
+            </a>
+          </li>
+        </ul>
+
+        <GoogleMap />
+      </div>
+    </div>
+  </div>
+</section>
