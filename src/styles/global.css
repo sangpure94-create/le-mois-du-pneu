@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-body text-navy-700 antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-bold text-navy-800;
+  }
+
+  /* Respecte les préférences utilisateur de réduction de mouvement (WCAG 2.3.3) */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Focus visible clair et cohérent pour la navigation au clavier (WCAG 2.4.7) */
+  :focus-visible {
+    outline: 3px solid #e86a1a;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Lien d'évitement pour accéder directement au contenu (WCAG 2.4.1) */
+  .skip-link {
+    @apply sr-only focus:not-sr-only;
+  }
+
+  .skip-link:focus {
+    @apply fixed left-4 top-4 z-[100] rounded-md bg-navy-800 px-4 py-3 text-white shadow-lg;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-base font-semibold transition-colors duration-150 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-orange-700 text-white shadow-card hover:bg-orange-800 active:bg-orange-900;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white text-navy-800 ring-2 ring-inset ring-navy-200 hover:bg-navy-50;
+  }
+
+  .btn-outline-light {
+    @apply btn bg-transparent text-white ring-2 ring-inset ring-white/70 hover:bg-white/10;
+  }
+
+  .section-eyebrow {
+    @apply mb-3 inline-block text-sm font-bold uppercase tracking-widest text-orange-700;
+  }
+
+  .section-title {
+    @apply text-3xl sm:text-4xl;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white p-6 shadow-card ring-1 ring-navy-100 transition-shadow duration-200 hover:shadow-card-hover;
+  }
+}
