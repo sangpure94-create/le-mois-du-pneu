@@ -1,0 +1,62 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { siteConfig } from '@/config/site';
+---
+
+<Layout
+  title="Politique de confidentialité"
+  description="Politique de confidentialité et gestion des cookies du site Le Mois Du Pneu."
+  path="/politique-de-confidentialite"
+>
+  <Header slot="header" />
+
+  <section class="py-16 sm:py-24">
+    <div class="container-site max-w-3xl">
+      <h1 class="section-title">Politique de confidentialité</h1>
+      <p class="mt-3 text-sm text-navy-400">
+        ⚠️ Modèle à adapter selon vos traitements réels (outils de mesure d'audience, etc.) avant mise en ligne.
+      </p>
+
+      <div class="mt-10 space-y-8 text-navy-600">
+        <div>
+          <h2 class="text-xl text-navy-800">Formulaire de contact</h2>
+          <p class="mt-2 text-sm leading-relaxed">
+            Les informations transmises via le formulaire de contact (nom, e-mail, téléphone, message)
+            sont utilisées exclusivement pour répondre à votre demande. Elles sont traitées par
+            Netlify (Netlify Forms) et ne sont ni revendues ni transmises à des tiers à des fins
+            commerciales. Vous pouvez demander leur suppression à tout moment en écrivant à
+            <a href={`mailto:${siteConfig.email}`} class="text-orange-700 underline">{siteConfig.email}</a>.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-xl text-navy-800">Cookies</h2>
+          <p class="mt-2 text-sm leading-relaxed">
+            Ce site utilise le stockage local de votre navigateur pour mémoriser votre choix
+            concernant les cookies (accepté / refusé). La carte Google Maps intégrée n'est chargée,
+            et ne dépose donc des cookies tiers, qu'après votre consentement explicite.
+          </p>
+          <ul class="mt-3 list-disc space-y-1 pl-5 text-sm leading-relaxed">
+            <li><strong>Cookie de consentement</strong> — mémorise votre choix (nécessaire, exempté de consentement).</li>
+            <li><strong>Google Maps</strong> — cookies tiers déposés par Google uniquement après acceptation, pour l'affichage de la carte interactive.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-xl text-navy-800">Vos droits</h2>
+          <p class="mt-2 text-sm leading-relaxed">
+            Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez
+            d'un droit d'accès, de rectification, d'opposition et de suppression de vos données
+            personnelles. Pour l'exercer, contactez-nous à
+            <a href={`mailto:${siteConfig.email}`} class="text-orange-700 underline">{siteConfig.email}</a>
+            ou par courrier à l'adresse du magasin.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</Layout>
