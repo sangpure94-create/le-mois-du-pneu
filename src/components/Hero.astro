@@ -1,0 +1,62 @@
+---
+import { siteConfig } from '@/config/site';
+import OpeningHoursBadge from '@/components/OpeningHoursBadge.astro';
+
+const highlights = [
+  "Montage & équilibrage en 30 minutes",
+  'Toutes marques, tous budgets',
+  "Contrôle de géométrie offert à l'achat",
+  'Devis gratuit et sans engagement',
+];
+---
+
+<section class="relative overflow-hidden bg-navy-800 bg-tread-pattern text-white">
+  <!-- Dégradé décoratif "atelier" (aucune image externe requise) -->
+  <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-navy-800 via-navy-700 to-navy-900" aria-hidden="true"></div>
+  <div
+    class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-orange-500/20 blur-3xl"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="container-site relative flex flex-col items-start gap-8 py-20 sm:py-28 lg:flex-row lg:items-center lg:justify-between lg:py-32">
+    <div class="max-w-2xl animate-fade-in">
+      <span class="section-eyebrow !text-orange-500">Garage &amp; centre pneumatique</span>
+      <h1 class="section-title text-white sm:text-5xl lg:text-6xl">
+        {siteConfig.tagline}
+      </h1>
+      <p class="mt-6 max-w-xl text-lg text-white/80">
+        Montage, équilibrage, géométrie et vente de pneus toutes marques. Devis gratuit,
+        prise en charge rapide, conseils d'experts près de chez vous.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a href="#contact" class="btn-primary">Demander un devis gratuit</a>
+        <a href={`tel:${siteConfig.phoneHref}`} class="btn-outline-light">
+          📞 {siteConfig.phone}
+        </a>
+      </div>
+
+      <div class="mt-8">
+        <OpeningHoursBadge variant="dark" />
+      </div>
+    </div>
+
+    <div class="w-full max-w-md rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur lg:mt-0">
+      <h2 class="font-heading text-lg font-bold text-white">Pourquoi nous choisir&nbsp;?</h2>
+      <ul class="mt-4 space-y-3 text-sm text-white/85">
+        {
+          highlights.map((item) => (
+            <li class="flex items-start gap-3">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="mt-0.5 shrink-0 text-orange-500">
+                <circle cx="10" cy="10" r="10" fill="currentColor" opacity="0.2" />
+                <path d="M6 10.5l2.5 2.5L14 7" stroke="#e86a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
