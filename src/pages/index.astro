@@ -1,0 +1,25 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Hero from '@/components/Hero.astro';
+import Services from '@/components/Services.astro';
+import Brands from '@/components/Brands.astro';
+import Promotions from '@/components/Promotions.astro';
+import Hours from '@/components/Hours.astro';
+import Contact from '@/components/Contact.astro';
+import { siteConfig } from '@/config/site';
+---
+
+<Layout title="Accueil" description={siteConfig.description} path="/">
+  <Header slot="header" />
+
+  <Hero />
+  <Services />
+  <Brands />
+  <Promotions />
+  <Hours />
+  <Contact />
+
+  <Footer slot="footer" />
+</Layout>
