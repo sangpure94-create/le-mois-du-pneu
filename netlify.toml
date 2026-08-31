@@ -1,0 +1,33 @@
+[build]
+  command = "npm run build:fast"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# En-têtes de sécurité et de cache — améliore le score "Bonnes pratiques" Lighthouse
+# et la performance de chargement des visites répétées.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Audit Lighthouse automatique à chaque déploiement (Performance, Accessibilité, SEO,
+# Bonnes pratiques). Les résultats apparaissent dans l'onglet "Plugins" de chaque déploiement
+# sur Netlify. Nécessite que le plugin soit installable (npm) depuis l'environnement de build
+# Netlify — activez-le en décommentant si vous voulez ce contrôle automatique.
+# [[plugins]]
+#   package = "@netlify/plugin-lighthouse"
