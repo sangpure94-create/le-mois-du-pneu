@@ -1,0 +1,52 @@
+---
+// Personnalisez librement ces offres (elles n'ont aucune date de validité codée en dur
+// ici : pensez à mettre à jour ce fichier vous-même, ou ajoutez des dates dans le texte).
+const promotions = [
+  {
+    badge: '-20%',
+    title: 'Pack Hiver',
+    description: '4 pneus hiver achetés = montage et équilibrage offerts.',
+  },
+  {
+    badge: 'Gratuit',
+    title: 'Contrôle géométrie',
+    description: "Contrôle de la géométrie offert pour tout achat de 2 pneus ou plus.",
+  },
+  {
+    badge: '-10%',
+    title: 'Deuxième train',
+    description: "10% de réduction sur l'achat d'un deuxième train de pneus la même année.",
+  },
+];
+---
+
+<section id="promotions" class="py-20 sm:py-28">
+  <div class="container-site">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="section-eyebrow">Offres du moment</span>
+      <h2 class="section-title">Nos promotions</h2>
+      <p class="mt-4 text-navy-500">Profitez de nos offres en cours — places limitées, sur rendez-vous.</p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-3">
+      {
+        promotions.map((promo) => (
+          <article class="relative overflow-hidden rounded-2xl bg-navy-800 p-7 text-white shadow-card">
+            <span class="inline-block rounded-full bg-orange-500 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-navy-900">
+              {promo.badge}
+            </span>
+            <h3 class="mt-4 text-xl text-white">{promo.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-white/75">{promo.description}</p>
+            <a href="#contact" class="mt-5 inline-block text-sm font-bold text-orange-400 hover:text-orange-300">
+              En profiter →
+            </a>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="mt-8 text-center text-xs text-navy-400">
+      Offres non cumulables, valables en magasin. Voir conditions auprès de notre équipe.
+    </p>
+  </div>
+</section>
