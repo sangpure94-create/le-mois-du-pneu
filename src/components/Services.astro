@@ -1,0 +1,56 @@
+---
+import ServiceIcon from '@/components/icons/ServiceIcon.astro';
+
+const services = [
+  {
+    title: 'Montage de pneus',
+    description:
+      "Démontage, montage et remplacement de vos pneus toutes dimensions, sur véhicules légers, SUV et utilitaires, avec du matériel professionnel adapté aux jantes alu.",
+    icon: 'mount' as const,
+  },
+  {
+    title: 'Équilibrage',
+    description:
+      "Équilibrage de précision de vos roues pour supprimer les vibrations, préserver votre confort de conduite et allonger la durée de vie de vos pneumatiques.",
+    icon: 'balance' as const,
+  },
+  {
+    title: 'Géométrie',
+    description:
+      "Contrôle et réglage du parallélisme pour une usure homogène des pneus, une tenue de route optimale et une consommation de carburant maîtrisée.",
+    icon: 'alignment' as const,
+  },
+  {
+    title: 'Réparation & entretien',
+    description:
+      "Réparation de crevaisons, contrôle de la pression, de l'usure et de l'état général de vos pneus pour rouler en toute sécurité.",
+    icon: 'repair' as const,
+  },
+];
+---
+
+<section id="services" class="py-20 sm:py-28">
+  <div class="container-site">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="section-eyebrow">Nos prestations</span>
+      <h2 class="section-title">Un service pneumatique complet</h2>
+      <p class="mt-4 text-navy-500">
+        De la vente au montage, notre équipe s'occupe de tout avec rigueur et rapidité.
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        services.map((service) => (
+          <article class="card flex flex-col items-start">
+            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-orange-50 text-orange-700">
+              <ServiceIcon name={service.icon} />
+            </div>
+            <h3 class="text-lg">{service.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-navy-500">{service.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
