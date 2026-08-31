@@ -1,0 +1,52 @@
+---
+import { siteConfig } from '@/config/site';
+
+export interface Props {
+  variant?: 'dark' | 'light';
+}
+const { variant = 'dark' } = Astro.props;
+
+const textColor = variant === 'dark' ? 'text-white' : 'text-navy-800';
+---
+
+<div
+  class={`opening-status inline-flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-2 backdrop-blur ${variant === 'light' ? '!bg-navy-50' : ''}`}
+  role="status"
+  aria-live="polite"
+  data-hours={JSON.stringify(siteConfig.hours)}
+  data-timezone={siteConfig.timezone}
+>
+  <span class="status-dot h-2.5 w-2.5 shrink-0 rounded-full bg-white/40" aria-hidden="true"></span>
+  <span class={`text-sm font-semibold ${textColor}`}>
+    <span class="status-label">Horaires</span>
+    <span class="status-detail opacity-80"></span>
+  </span>
+</div>
+
+<script>
+  import { computeStatus, type OpeningHoursMap } from '@/scripts/opening-hours';
+
+  function updateAllBadges() {
+    document.querySelectorAll<HTMLElement>('.opening-status').forEach((el) => {
+      const hours = JSON.parse(el.dataset.hours || '{}') as OpeningHoursMap;
+      const timezone = el.dataset.timezone || 'Europe/Paris';
+      const status = computeStatus(hours, timezone);
+
+      const dot = el.querySelector<HTMLElement>('.status-dot');
+      const label = el.querySelector<HTMLElement>('.status-label');
+      const detail = el.querySelector<HTMLElement>('.status-detail');
+
+      if (label) label.textContent = status.label;
+      if (detail) detail.textContent = ` · ${status.detail}`;
+      if (dot) {
+        dot.classList.remove('bg-white/40', 'bg-green-400', 'bg-red-400');
+        dot.classList.add(status.isOpen ? 'bg-green-400' : 'bg-red-400');
+      }
+      el.setAttribute('aria-label', `${status.label}. ${status.detail}`);
+    });
+  }
+
+  updateAllBadges();
+  // Recalcule chaque minute pour rester exact (site 100% statique, pas de serveur)
+  setInterval(updateAllBadges, 60_000);
+</script>
