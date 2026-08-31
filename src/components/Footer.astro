@@ -1,0 +1,81 @@
+---
+import { siteConfig } from '@/config/site';
+
+const year = new Date().getFullYear();
+const fullAddress = `${siteConfig.address.street}, ${siteConfig.address.postalCode} ${siteConfig.address.city}`;
+---
+
+<footer class="bg-navy-900 text-white">
+  <div class="container-site grid grid-cols-1 gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <span class="font-heading text-lg font-extrabold">{siteConfig.name}</span>
+      <p class="mt-3 text-sm text-white/60">{siteConfig.description}</p>
+      <div class="mt-4 flex gap-4">
+        {
+          siteConfig.social.facebook && (
+            <a
+              href={siteConfig.social.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Suivez-nous sur Facebook"
+              class="text-white/60 hover:text-orange-500"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.8 8.44-4.94 8.44-9.94z" />
+              </svg>
+            </a>
+          )
+        }
+        {
+          siteConfig.social.instagram && (
+            <a
+              href={siteConfig.social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Suivez-nous sur Instagram"
+              class="text-white/60 hover:text-orange-500"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2c2.72 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.22.6 1.77 1.15.55.55.9 1.11 1.15 1.77.25.64.42 1.37.47 2.43.05 1.06.06 1.4.06 4.12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 01-1.15 1.77 4.9 4.9 0 01-1.77 1.15c-.64.25-1.37.42-2.43.47-1.06.05-1.4.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 01-1.77-1.15 4.9 4.9 0 01-1.15-1.77c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.72 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.22 1.15-1.77A4.9 4.9 0 015.45 2.53c.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.28 2 12 2zm0 5a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm5.2-8.4a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4z" />
+              </svg>
+            </a>
+          )
+        }
+      </div>
+    </div>
+
+    <nav aria-label="Liens rapides">
+      <h2 class="text-sm font-bold uppercase tracking-wide text-white/50">Navigation</h2>
+      <ul class="mt-4 space-y-2 text-sm text-white/70">
+        <li><a href="#services" class="hover:text-orange-500">Services</a></li>
+        <li><a href="#marques" class="hover:text-orange-500">Marques</a></li>
+        <li><a href="#promotions" class="hover:text-orange-500">Promotions</a></li>
+        <li><a href="#horaires" class="hover:text-orange-500">Horaires</a></li>
+        <li><a href="#contact" class="hover:text-orange-500">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="text-sm font-bold uppercase tracking-wide text-white/50">Coordonnées</h2>
+      <ul class="mt-4 space-y-2 text-sm text-white/70">
+        <li>{fullAddress}</li>
+        <li><a href={`tel:${siteConfig.phoneHref}`} class="hover:text-orange-500">{siteConfig.phone}</a></li>
+        <li><a href={`mailto:${siteConfig.email}`} class="hover:text-orange-500">{siteConfig.email}</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-bold uppercase tracking-wide text-white/50">Informations légales</h2>
+      <ul class="mt-4 space-y-2 text-sm text-white/70">
+        <li><a href="/mentions-legales" class="hover:text-orange-500">Mentions légales</a></li>
+        <li><a href="/politique-de-confidentialite" class="hover:text-orange-500">Politique de confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10 py-6">
+    <p class="container-site text-center text-xs text-white/40">
+      © {year} {siteConfig.name}. Tous droits réservés.
+    </p>
+  </div>
+</footer>
