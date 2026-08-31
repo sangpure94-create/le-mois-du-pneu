@@ -1,0 +1,125 @@
+---
+import { siteConfig } from '@/config/site';
+
+const navLinks = [
+  { href: '#services', label: 'Services' },
+  { href: '#marques', label: 'Marques' },
+  { href: '#promotions', label: 'Promotions' },
+  { href: '#horaires', label: 'Horaires' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header class="sticky top-0 z-50 bg-navy-800/95 backdrop-blur supports-[backdrop-filter]:bg-navy-800/90">
+  <div class="container-site flex h-16 items-center justify-between sm:h-20">
+    <a href="#contenu" class="flex items-center gap-2 rounded-md py-1 text-white">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true" class="shrink-0">
+        <circle cx="17" cy="17" r="15" stroke="#e86a1a" stroke-width="3.5" />
+        <circle cx="17" cy="17" r="6" stroke="white" stroke-width="2.5" />
+        <circle cx="17" cy="17" r="1.8" fill="white" />
+      </svg>
+      <span class="font-heading text-lg font-extrabold leading-tight sm:text-xl">
+        {siteConfig.name}
+      </span>
+    </a>
+
+    <nav aria-label="Navigation principale" class="hidden md:block">
+      <ul class="flex items-center gap-8">
+        {
+          navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-sm font-semibold text-white/85 transition-colors hover:text-orange-500"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="hidden items-center gap-4 md:flex">
+      <a href={`tel:${siteConfig.phoneHref}`} class="text-sm font-bold text-white hover:text-orange-500">
+        📞 {siteConfig.phone}
+      </a>
+      <a href="#contact" class="btn-primary !px-5 !py-2.5 text-sm">Prendre rendez-vous</a>
+    </div>
+
+    <button
+      id="menu-toggle"
+      type="button"
+      class="inline-flex items-center justify-center rounded-md p-2 text-white md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="sr-only">Ouvrir le menu de navigation</span>
+      <svg id="icon-open" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <svg id="icon-close" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="hidden">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+
+  <nav id="mobile-menu" aria-label="Navigation mobile" class="hidden border-t border-white/10 md:hidden">
+    <ul class="container-site flex flex-col gap-1 py-3">
+      {
+        navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="mobile-nav-link block rounded-md px-2 py-3 text-base font-semibold text-white/90 hover:bg-white/5"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="mt-2 flex flex-col gap-3 px-2 pb-2">
+        <a href={`tel:${siteConfig.phoneHref}`} class="text-sm font-bold text-white">
+          📞 {siteConfig.phone}
+        </a>
+        <a href="#contact" class="btn-primary mobile-nav-link w-full text-sm">Prendre rendez-vous</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  function closeMenu() {
+    menu?.classList.add('hidden');
+    iconOpen?.classList.remove('hidden');
+    iconClose?.classList.add('hidden');
+    toggle?.setAttribute('aria-expanded', 'false');
+  }
+
+  function openMenu() {
+    menu?.classList.remove('hidden');
+    iconOpen?.classList.add('hidden');
+    iconClose?.classList.remove('hidden');
+    toggle?.setAttribute('aria-expanded', 'true');
+  }
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    isOpen ? closeMenu() : openMenu();
+  });
+
+  // Ferme le menu mobile après le clic sur un lien (ancre)
+  document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  // Ferme le menu avec la touche Échap (accessibilité clavier)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
+</script>
